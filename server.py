@@ -26,7 +26,7 @@ MAX_LINE = 1024   # longest allowed line, in bytes
 MAX_NAME = 20     # longest allowed username
 MAX_TEXT = 500    # longest allowed chat message, in characters
 
-clients = {}                      # socket -> username (shared by all threads)
+clients={}                    # socket -> username (shared by all threads)
 clients_lock = threading.RLock()  # protects `clients` AND serialises sending, so lines never interleave
                                   # (RLock = the same thread may take it again, e.g. broadcast() inside a locked block)
 
